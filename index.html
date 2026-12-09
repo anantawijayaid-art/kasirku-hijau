@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASIRKU-HIJAU · Purwarupa Paspor Emisi dan Arus Kas UMKM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{--navy:#15305C;--red:#A31621;--blue:#2F6DB5;--green:#385723;--ink:#1F2329;--slate:#5F6672;--line:#DADDE3;--bg:#F1F2F4;--pale:#FBEDEE}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:14px}
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:13px;letter-spacing:.5px}.sim{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:6px 0 2px;color:var(--navy)}h1 span{color:var(--red)}.sub{color:var(--slate);margin:0 0 14px}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.roles button,.tabs button{font-family:inherit;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;border-radius:10px;font-weight:600;cursor:pointer;min-height:44px}
+.roles button.on,.tabs button.on{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs button{border-color:var(--line);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.card h3{margin:0;background:var(--navy);color:#fff;font-size:14px;padding:9px 14px}.card.r h3{background:var(--red)}.card.b h3{background:var(--blue)}.card.g h3{background:var(--green)}
+.card .in{padding:12px 14px}
+.big{font-size:28px;font-weight:700;color:var(--navy)}.big.r{color:var(--red)}.big.g{color:var(--green)}
+.muted{color:var(--slate);font-size:12px}
+label{display:block;font-size:12px;color:var(--slate);margin:8px 0 3px}
+input,select{font-family:inherit;width:100%;padding:9px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;min-height:44px}
+button.act{font-family:inherit;background:var(--red);color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;min-height:44px;margin:6px 6px 0 0}
+button.act.n{background:var(--navy)}button.act.gh{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}th{color:var(--navy)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}.ok{background:#E5EEDF;color:var(--green)}.no{background:var(--pale);color:var(--red)}
+canvas{max-width:100%;border:1px solid var(--line);border-radius:8px}
+pre{background:var(--bg);padding:8px;border-radius:8px;white-space:pre-wrap;font-size:11.5px;max-height:220px;overflow:auto}
+.bar{height:16px;border-radius:6px;background:var(--navy)}.bar.r{background:var(--red)}
+footer{margin-top:22px;display:flex;gap:6px}footer i{flex:1;height:8px;border-radius:3px}
+.hide{display:none}.kv{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0}
+.src{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--slate);margin-top:14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><b>KASIRKU-HIJAU · TIM MR NIKNOS CONGRATULATIONS GRADUATION · GOLDEN QUILL 2027</b><span class="sim">DATA CONTOH = SIMULASI</span></header>
+<div class="wrap">
+<h1>KASIRKU-<span>HIJAU</span></h1>
+<p class="sub">Struk energi dan QRIS menjadi paspor emisi dan arus kas yang dapat dibaca analis KUR. Semua pemrosesan foto terjadi di peramban ini, tidak ada yang dikirim ke peladen.</p>
+<div class="roles" role="tablist">
+ <button class="on" data-role="pedagang">Pedagang</button><button data-role="analis">Analis KUR</button><button data-role="pendamping">Pendamping</button><button data-role="tentang">Dihitung nyata vs simulasi</button>
+</div>
+
+<!-- PEDAGANG -->
+<section id="r-pedagang">
+ <div class="tabs"><button class="on" data-tab="pindai">1 KASIR-Pindai</button><button data-tab="hitung">2 KASIR-Hitung</button><button data-tab="arus">3 KASIR-Arus</button><button data-tab="izin">4 Izin dan Paspor</button></div>
+ <div id="t-pindai" class="grid">
+  <div class="card"><h3>Foto struk</h3><div class="in">
+   <label>Unggah foto struk token PLN atau struk SPBU</label><input type="file" id="file" accept="image/*" capture="environment">
+   <button class="act n" id="demoPln">Pakai struk token contoh</button><button class="act n" id="demoSpbu">Pakai struk SPBU contoh</button>
+   <label><input type="checkbox" id="rusak" style="width:auto;min-height:auto"> Simulasikan foto buram dan pudar</label>
+   <canvas id="cv" width="620" height="520"></canvas>
+  </div></div>
+  <div class="card r"><h3>Hasil baca dan pagar uji konsistensi</h3><div class="in">
+   <div id="ocrStatus" class="muted">Belum ada struk.</div>
+   <div id="hasil"></div>
+   <details><summary class="muted">Teks mentah OCR</summary><pre id="raw"></pre></details>
+   <div id="cadangan" class="hide"><b>Jalur cadangan</b><p class="muted">Uji konsistensi gagal. Foto ulang, atau isi tiga angka di bawah. Foto tetap disimpan di gawai sebagai bukti.</p>
+    <label>Tarif/daya</label><select id="cDaya"><option>R1/900 VA</option><option selected>R1/1300 VA</option><option>R1/2200 VA</option></select>
+    <label>Rp stroom</label><input id="cStroom" type="number"><label>Jumlah kWh</label><input id="cKwh" type="number" step="0.1">
+    <button class="act" id="cSimpan">Uji dan simpan</button></div>
+  </div></div>
+ </div>
+ <div id="t-hitung" class="grid hide">
+  <div class="card"><h3>Buku energi bulan ini</h3><div class="in"><table id="ledger"><thead><tr><th>Sumber</th><th>Jumlah</th><th>kgCO2e</th><th>Status</th></tr></thead><tbody></tbody></table>
+   <label>Tambah nota LPG 3 kg (jumlah tabung)</label><input id="lpg" type="number" value="20"><button class="act n" id="addLpg">Tambah</button>
+   <button class="act gh" id="isiContoh">Isi bulan contoh Bu Rina (SIMULASI)</button>
+  </div></div>
+  <div class="card g"><h3>Emisi dan intensitas</h3><div class="in">
+   <div class="muted">Emisi bulanan</div><div class="big g" id="emisi">0 kgCO2e</div>
+   <div class="kv"><span>Listrik (0,87 kgCO2e/kWh Jamali)</span><b id="eL">0</b></div>
+   <div class="kv"><span>LPG (3,015 kgCO2e/kg)</span><b id="eG">0</b></div>
+   <div class="kv"><span>Bensin RON 92 (2,305 kgCO2e/liter)</span><b id="eB">0</b></div>
+   <div class="kv"><span>Intensitas per Rp1 juta omzet QRIS</span><b id="eI">0</b></div>
+   <div class="kv"><span>Kelas mutu data (PCAF)</span><b>Skor 2, data energi debitur</b></div>
+  </div></div>
+  <div class="card r"><h3>Mengapa bank perlu paspor ini</h3><div class="in">
+   <label>Plafon KUR (Rp juta)</label><input id="plafon" type="number" value="50">
+   <label>Penghematan listrik: <b id="vL">20</b>% · LPG: <b id="vG">30</b>%</label>
+   <input type="range" id="sL" min="0" max="50" value="20"><input type="range" id="sG" min="0" max="60" value="30">
+   <p class="muted">Prioritas 2 Kalkulator Hijau: plafon x 1,46423 kgCO2e per Rp juta (penyediaan makan minum).</p>
+   <div class="kv"><span>Perubahan emisi nyata (struk, setahun)</span><b id="pNyata" style="color:var(--green)">0%</b></div>
+   <div class="kv"><span>Perubahan tercatat Prioritas 2</span><b id="pP2" style="color:var(--red)">0%</b></div>
+   <div class="kv"><span>Emisi dibiayai Prioritas 2</span><b id="p2">0</b></div>
+  </div></div>
+ </div>
+ <div id="t-arus" class="grid hide">
+  <div class="card b"><h3>Ringkasan QRIS lewat SNAP (SIMULASI)</h3><div class="in"><table id="qris"><thead><tr><th>Bulan</th><th>Omzet QRIS</th><th></th></tr></thead><tbody></tbody></table>
+   <div class="kv"><span>Rata-rata omzet bulanan</span><b id="qAvg"></b></div><div class="kv"><span>Koefisien variasi antarbulan</span><b id="qCv"></b></div>
+   <p class="muted">Rincian per pembeli tetap di penyelenggara jasa pembayaran. Yang berpindah hanya ringkasan.</p></div></div>
+ </div>
+ <div id="t-izin" class="grid hide">
+  <div class="card"><h3>Izin per lembaga dan tujuan</h3><div class="in">
+   <label>Lembaga</label><select id="lem"><option>Bank Penyalur KUR A (SIMULASI)</option><option>Pemeringkat Kredit Alternatif B (SIMULASI)</option></select>
+   <label>Tujuan</label><select id="tuj"><option>Penilaian KUR Mikro</option><option>Pelaporan emisi yang dibiayai</option></select>
+   <label>Masa berlaku (hari)</label><input id="masa" type="number" value="30">
+   <label><input type="checkbox" id="setuju" style="width:auto;min-height:auto"> Saya memahami isi paspor dan menyetujui pengiriman ringkasan ini</label>
+   <button class="act" id="terbit">Segel dan kirim paspor</button><button class="act gh" id="cabut">Cabut semua izin</button>
+   <h4 style="color:var(--navy);margin:14px 0 4px">Log akses</h4><table id="log"><tbody></tbody></table>
+  </div></div>
+  <div class="card"><h3>Paspor bulanan (pratinjau)</h3><div class="in"><pre id="paspor">Belum diterbitkan.</pre></div></div>
+ </div>
+</section>
+
+<!-- ANALIS -->
+<section id="r-analis" class="hide"><div class="grid">
+ <div class="card"><h3>Paspor masuk</h3><div class="in"><div id="anaKosong" class="muted">Belum ada paspor yang diizinkan untuk lembaga ini.</div>
+  <div id="anaIsi" class="hide">
+   <div class="kv"><span>Baris 1, kelas mutu data emisi</span><b id="a1"></b></div>
+   <div class="kv"><span>Baris 2, tren intensitas vs garis dasar sendiri</span><b id="a2"></b></div>
+   <div class="kv"><span>Baris 3, arus kas QRIS terverifikasi</span><b id="a3"></b></div>
+   <button class="act n" id="verif">Verifikasi hash dan tanda tangan</button><button class="act gh" id="ubah">Uji: ubah satu angka</button>
+   <p id="vHasil"></p>
+   <p class="muted">Paspor bukan keputusan. Keputusan kredit tetap di tangan analis (Permenko 1/2026 Pasal 14 ayat 2, UU 27/2022 Pasal 10).</p></div>
+ </div></div></div></section>
+
+<!-- PENDAMPING -->
+<section id="r-pendamping" class="hide"><div class="card"><h3>Pedagang dampingan (SIMULASI)</h3><div class="in"><table><thead><tr><th>Pedagang</th><th>Struk bulan ini</th><th>Paspor</th><th>Langkah sesi</th></tr></thead><tbody>
+ <tr><td>Katering Bu Rina, Klaten</td><td>6</td><td><span class="pill ok">Aktif</span></td><td>Baca tren intensitas bersama</td></tr>
+ <tr><td>Warung Pak Darto, Boyolali</td><td>2</td><td><span class="pill no">Belum</span></td><td>Bantu foto ulang struk pudar</td></tr>
+ <tr><td>Konveksi Mbak Sari, Sukoharjo</td><td>4</td><td><span class="pill ok">Aktif</span></td><td>Jelaskan hak cabut izin</td></tr></tbody></table></div></div></section>
+
+<section id="r-tentang" class="hide"><div class="card"><h3>Pemisahan dihitung nyata dan disimulasikan</h3><div class="in"><table><thead><tr><th>Dihitung nyata di peramban</th><th>Disimulasikan</th></tr></thead><tbody>
+ <tr><td>OCR struk dengan Tesseract.js, uji konsistensi kWh = stroom/tarif dan bayar = stroom + PPJ + admin, uji volume x harga = total</td><td>Struk contoh, nama usaha, nomor pelanggan</td></tr>
+ <tr><td>Emisi dengan faktor Kalkulator Hijau v2, intensitas per Rp1 juta, Prioritas 2 = plafon x 1,46423</td><td>Omzet QRIS enam bulan, lembaga penerima</td></tr>
+ <tr><td>Hash SHA-256 dan tanda tangan ECDSA P-256 di WebCrypto, verifikasi dan uji ubah angka</td><td>Kunci tanda tangan adalah kunci uji, bukan sertifikat PSrE</td></tr></tbody></table>
+ <div class="src">Sumber faktor: Pokja Kalkulator Hijau (2026). Tarif: tarif nonsubsidi triwulan IV 2026. Rujukan hukum: Permenko 1/2026, UU 27/2022, UU 1/2024. Purwarupa ini untuk lomba esai Golden Quill 2027, data contoh bersifat SIMULASI.</div></div></div></section>
+
+<footer><i style="background:#111"></i><i style="background:var(--navy)"></i><i style="background:var(--blue)"></i><i style="background:#7A1520"></i><i style="background:var(--red)"></i></footer>
+</div>
+<script>
+const TARIF={"R1/900 VA":1352,"R1/1300 VA":1444.70,"R1/2200 VA":1444.70};
+const EF={kwh:0.87,lpg:3.015,bensin:2.305,solar:2.673,p2:1.46423};
+const S={ledger:[],qris:[[ 'Jun',14.2],['Jul',15.1],['Agu',14.6],['Sep',15.8],['Okt',15.0],['Nov',16.1]],paspor:null,izin:[],log:[],kunci:null,tamper:false};
+const $=id=>document.getElementById(id), fmt=(x,d=1)=>Number(x).toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d});
+document.querySelectorAll('.roles button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.roles button').forEach(x=>x.classList.toggle('on',x===b));['pedagang','analis','pendamping','tentang'].forEach(r=>$('r-'+r).classList.toggle('hide',r!==b.dataset.role));if(b.dataset.role==='analis')renderAnalis();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['pindai','hitung','arus','izin'].forEach(t=>$('t-'+t).classList.toggle('hide',t!==b.dataset.tab));render();});
+// ---- struk contoh (SIMULASI)
+function drawStruk(lines){const c=$('cv'),g=c.getContext('2d');c.height=40+30*lines.length;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';g.font='20px monospace';lines.forEach((l,i)=>g.fillText(l,20,34+30*i));
+ if($('rusak').checked){g.filter='blur(1.2px)';g.drawImage(c,0,0);g.filter='none';g.fillStyle='rgba(255,255,255,.45)';g.fillRect(0,0,c.width,c.height);}}
+const rp=x=>'Rp '+Math.round(x).toLocaleString('id-ID');
+function demoPln(){const daya='R1/1300 VA',st=194355,ppj=Math.round(st*.05),adm=3000,k=(st/TARIF[daya]).toFixed(1).replace('.',',');
+ drawStruk(['  STRUK PEMBELIAN LISTRIK PRABAYAR','','NO METER   : 14234567890','IDPEL      : 512345678901','NAMA       : USAHA SIMULASI 001','TARIF/DAYA : '+daya,'RP BAYAR   : '+rp(st+ppj+adm),'ADMIN BANK : '+rp(adm),'PPJ        : '+rp(ppj),'RP STROOM  : '+rp(st),'JML KWH    : '+k,'STROOM/TOKEN:','  1234 5678 9012 3456 7890']);runOCR();}
+function demoSpbu(){const h=12950,v=23.41,t=Math.round(v*h/100)*100;drawStruk(['            PERTAMINA','       SPBU 44.512.07','','No. Trans   : 123456','Nama Produk : PERTAMAX','Harga/Liter : '+rp(h),'Volume      : '+v.toFixed(2).replace('.',',')+' L','Total Harga : '+rp(t)]);runOCR();}
+$('demoPln').onclick=demoPln;$('demoSpbu').onclick=demoSpbu;
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=$('cv'),g=c.getContext('2d'),s=Math.min(1,900/im.width);c.width=im.width*s;c.height=im.height*s;g.drawImage(im,0,0,c.width,c.height);runOCR();};im.src=URL.createObjectURL(f);};
+// ---- parser dan pagar
+const num=s=>parseInt((s||'').replace(/[OoDQ@]/g,'0').replace(/[lI|]/g,'1').replace(/[^0-9]/g,''))||null;
+function dec(s){s=(s||'').replace(/[OoDQ@]/g,'0').replace(/[lI|]/g,'1');const m=s.match(/(\d+)[,.](\d+)/);return m?parseFloat(m[1]+'.'+m[2]):null;}
+function kv(txt,keys){const o={};txt.split('\n').forEach(l=>{const m=l.match(/^(.{2,16}?)\s*[:;>»]+\s*(.*)$/);if(!m)return;const k=m[1].toUpperCase().replace(/[^A-Z\/ ]/g,'').trim();for(const [key,f] of keys){if(!o[f]&&sim(k,key)>.55)o[f]=m[2];}});return o;}
+function sim(a,b){if(!a)return 0;let m=0;const n=Math.max(a.length,b.length);for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])m++;return a.includes(b)||b.includes(a)?1:m/n;}
+function bacaPln(t){const o=kv(t,[['TARIF/DAYA','daya'],['RP BAYAR','bayar'],['ADMIN BANK','admin'],['PPJ','ppj'],['RP STROOM','stroom'],['JML KWH','kwh']]);const m=(o.daya||'').match(/([RB])\s*[1Il|]\s*\/\s*([0-9OolI@]{3,4})/);let daya=null;if(m){const n=num(m[2]);const a=[900,1300,2200].reduce((p,c)=>Math.abs(c-n)<Math.abs(p-n)?c:p);daya=m[1]+'1/'+a+' VA';}
+ return {jenis:'PLN',daya,bayar:num(o.bayar),admin:num(o.admin),ppj:num(o.ppj),stroom:num(o.stroom),kwh:dec(o.kwh)};}
+function bacaSpbu(t){const o=kv(t,[['NAMA PRODUK','produk'],['HARGA/LITER','harga'],['VOLUME','volume'],['TOTAL HARGA','total']]);const p=(o.produk||'').toUpperCase();return {jenis:'SPBU',produk:p.includes('SOLAR')?'BIO SOLAR':(p.includes('MAX')?'PERTAMAX':null),harga:num(o.harga),volume:dec(o.volume),total:num(o.total)};}
+function ujiPln(d){if([d.daya,d.stroom,d.kwh,d.bayar,d.ppj,d.admin].some(x=>x===null||x===undefined))return [false,'Medan belum lengkap terbaca'];const t=TARIF[d.daya];if(!t)return[false,'Golongan tarif tidak dikenal'];
+ const a=Math.abs(d.stroom/t-d.kwh)<=0.051,b=d.bayar===d.stroom+d.ppj+d.admin;return [a&&b,(a?'kWh = stroom/tarif cocok':'kWh tidak cocok dengan stroom/tarif')+' · '+(b?'bayar = stroom+PPJ+admin cocok':'jumlah bayar tidak cocok')];}
+function ujiSpbu(d){if([d.produk,d.harga,d.volume,d.total].some(x=>!x))return[false,'Medan belum lengkap terbaca'];const ok=Math.round(d.volume*d.harga/100)*100===d.total;return[ok,ok?'volume x harga = total cocok':'volume x harga tidak sama dengan total'];}
+async function runOCR(){$('ocrStatus').textContent='Membaca struk di peramban...';$('hasil').innerHTML='';$('cadangan').classList.add('hide');
+ const r=await Tesseract.recognize($('cv'),'eng',{tessedit_pageseg_mode:'6'});const t=r.data.text;$('raw').textContent=t;
+ const isSpbu=/PERTAMINA|SPBU|Liter/i.test(t);const d=isSpbu?bacaSpbu(t):bacaPln(t);const [ok,msg]=isSpbu?ujiSpbu(d):ujiPln(d);
+ $('ocrStatus').innerHTML=ok?'<span class="pill ok">DITERIMA</span> '+msg:'<span class="pill no">DITOLAK, TIDAK DITEBAK</span> '+msg;
+ $('hasil').innerHTML='<table>'+Object.entries(d).map(([k,v])=>'<tr><th>'+k+'</th><td>'+(v??'-')+'</td></tr>').join('')+'</table>';
+ if(ok){simpan(d);}else if(!isSpbu){$('cadangan').classList.remove('hide');}}
+function simpan(d){const id=d.jenis+':'+(d.stroom||d.total)+':'+(d.kwh||d.volume);if(S.ledger.some(x=>x.id===id)){$('ocrStatus').innerHTML+=' · <span class="pill no">Struk ganda ditolak</span>';return;}
+ if(d.jenis==='PLN')S.ledger.push({id,src:'Token PLN '+d.daya,q:d.kwh,u:'kWh',e:d.kwh*EF.kwh,st:'struk'});else S.ledger.push({id,src:'SPBU '+d.produk,q:d.volume,u:'liter',e:d.volume*(d.produk==='BIO SOLAR'?EF.solar:EF.bensin),st:'struk'});render();}
+$('cSimpan').onclick=()=>{const d={jenis:'PLN',daya:$('cDaya').value,stroom:+$('cStroom').value,kwh:+$('cKwh').value};const ok=Math.abs(d.stroom/TARIF[d.daya]-d.kwh)<=0.051;
+ if(ok){simpan(d);$('ocrStatus').innerHTML='<span class="pill ok">DITERIMA lewat jalur cadangan</span>';$('cadangan').classList.add('hide');}else $('ocrStatus').innerHTML='<span class="pill no">Masih tidak konsisten</span> kWh harus sama dengan stroom/tarif';};
+$('addLpg').onclick=()=>{const n=+$('lpg').value;S.ledger.push({id:'LPG'+Date.now(),src:'Nota LPG 3 kg x '+n,q:n*3,u:'kg',e:n*3*EF.lpg,st:'nota'});render();};
+$('isiContoh').onclick=()=>{S.ledger=[{id:'c1',src:'Token PLN (SIMULASI)',q:250,u:'kWh',e:250*EF.kwh,st:'struk'},{id:'c2',src:'Nota LPG 3 kg x 20 (SIMULASI)',q:60,u:'kg',e:60*EF.lpg,st:'nota'},{id:'c3',src:'SPBU PERTAMAX (SIMULASI)',q:40,u:'liter',e:40*EF.bensin,st:'struk'}];render();};
+['sL','sG','plafon'].forEach(i=>$(i).oninput=render);
+function tot(){const g=u=>S.ledger.filter(x=>x.u===u).reduce((a,b)=>a+b.q,0);return{kwh:g('kWh'),lpg:g('kg'),lit:g('liter'),e:S.ledger.reduce((a,b)=>a+b.e,0)};}
+function omzet(){return S.qris.reduce((a,b)=>a+b[1],0)/S.qris.length;}
+function render(){const T=tot();$('ledger').querySelector('tbody').innerHTML=S.ledger.map(x=>`<tr><td>${x.src}</td><td>${fmt(x.q)} ${x.u}</td><td>${fmt(x.e)}</td><td><span class="pill ok">${x.st}</span></td></tr>`).join('')||'<tr><td colspan=4 class=muted>Kosong</td></tr>';
+ $('emisi').textContent=fmt(T.e)+' kgCO2e';$('eL').textContent=fmt(T.kwh*EF.kwh);$('eG').textContent=fmt(T.lpg*EF.lpg);$('eB').textContent=fmt(T.lit*EF.bensin);$('eI').textContent=fmt(T.e/omzet())+' kg/Rp juta';
+ const l=+$('sL').value,g=+$('sG').value;$('vL').textContent=l;$('vG').textContent=g;const b={kwh:T.kwh||250,lpg:T.lpg||60,lit:T.lit||40};
+ const e0=b.kwh*EF.kwh+b.lpg*EF.lpg+b.lit*EF.bensin,e1=b.kwh*(1-l/100)*EF.kwh+b.lpg*(1-g/100)*EF.lpg+b.lit*EF.bensin;$('pNyata').textContent=fmt((e1-e0)/e0*100)+'%';$('pP2').textContent='0,0%';$('p2').textContent=fmt(+$('plafon').value*EF.p2)+' kgCO2e (tetap)';
+ $('qris').querySelector('tbody').innerHTML=S.qris.map(([m,v])=>`<tr><td>${m}</td><td>Rp${fmt(v)} juta</td><td style="width:45%"><div class="bar" style="width:${v/17*100}%"></div></td></tr>`).join('');
+ const mu=omzet(),sd=Math.sqrt(S.qris.reduce((a,b)=>a+(b[1]-mu)**2,0)/S.qris.length);$('qAvg').textContent='Rp'+fmt(mu)+' juta';$('qCv').textContent=fmt(sd/mu*100)+'%';
+ $('log').querySelector('tbody').innerHTML=S.log.map(x=>`<tr><td>${x}</td></tr>`).join('')||'<tr><td class=muted>Belum ada akses</td></tr>';}
+// ---- paspor, hash, tanda tangan
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function kunci(){if(!S.kunci)S.kunci=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);return S.kunci;}
+$('terbit').onclick=async()=>{if(!$('setuju').checked){$('paspor').textContent='Centang persetujuan sadar terlebih dahulu.';return;}if(!S.ledger.length)$('isiContoh').click();const T=tot();
+ const isi={versi:'KASIRKU-HIJAU paspor v1',bulan:'Nov 2026 (SIMULASI)',baris1_mutu_data:'PCAF skor 2, data energi debitur, '+S.ledger.length+' bukti',baris2_intensitas_kg_per_Rp_juta:+(T.e/omzet()).toFixed(2),baris2_emisi_kgCO2e:+T.e.toFixed(1),baris3_omzet_QRIS_rata_Rp_juta:+omzet().toFixed(1),lembaga:$('lem').value,tujuan:$('tuj').value,berlaku_hari:+$('masa').value};
+ const data=new TextEncoder().encode(JSON.stringify(isi));const h=await crypto.subtle.digest('SHA-256',data);const k=await kunci();const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.privateKey,data);
+ S.paspor={isi,hash:hex(h),sig};S.tamper=false;S.log.unshift(new Date().toLocaleString('id-ID')+' · dikirim ke '+isi.lembaga+' untuk '+isi.tujuan);$('paspor').textContent=JSON.stringify(isi,null,1)+'\nSHA-256: '+hex(h);render();};
+$('cabut').onclick=()=>{S.paspor=null;S.log.unshift(new Date().toLocaleString('id-ID')+' · semua izin dicabut');$('paspor').textContent='Izin dicabut. Paspor tidak lagi dapat dibaca.';render();};
+function renderAnalis(){const p=S.paspor;$('anaKosong').classList.toggle('hide',!!p);$('anaIsi').classList.toggle('hide',!p);if(!p)return;$('a1').textContent=p.isi.baris1_mutu_data;$('a2').textContent=p.isi.baris2_intensitas_kg_per_Rp_juta+' kg/Rp juta';$('a3').textContent='Rp'+fmt(p.isi.baris3_omzet_QRIS_rata_Rp_juta)+' juta per bulan';$('vHasil').textContent='';if(S.paspor)S.log.unshift(new Date().toLocaleString('id-ID')+' · dibaca '+p.isi.lembaga);}
+$('verif').onclick=async()=>{const p=S.paspor,isi={...p.isi};if(S.tamper)isi.baris2_emisi_kgCO2e=+(isi.baris2_emisi_kgCO2e*0.7).toFixed(1);const data=new TextEncoder().encode(JSON.stringify(isi));const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},S.kunci.publicKey,p.sig,data);const h=hex(await crypto.subtle.digest('SHA-256',data));
+ $('vHasil').innerHTML=ok&&h===p.hash?'<span class="pill ok">SAH</span> hash dan tanda tangan cocok':'<span class="pill no">TIDAK SAH</span> isi paspor berubah setelah disegel';};
+$('ubah').onclick=()=>{S.tamper=true;$('vHasil').innerHTML='Angka emisi diubah 30 persen di sisi penerima. Tekan verifikasi.';};
+render();
+</script>
+</body>
+</html>
