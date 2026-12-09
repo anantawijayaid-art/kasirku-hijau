@@ -154,7 +154,7 @@ $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image
 // ---- parser dan pagar
 const num=s=>parseInt((s||'').replace(/[OoDQ@]/g,'0').replace(/[lI|]/g,'1').replace(/[^0-9]/g,''))||null;
 function dec(s){s=(s||'').replace(/[OoDQ@]/g,'0').replace(/[lI|]/g,'1');const m=s.match(/(\d+)[,.](\d+)/);return m?parseFloat(m[1]+'.'+m[2]):null;}
-function kv(txt,keys){const o={};txt.split('\n').forEach(l=>{const m=l.match(/^(.{2,16}?)\s*[:;>»]+\s*(.*)$/);if(!m)return;const k=m[1].toUpperCase().replace(/[^A-Z\/ ]/g,'').trim();for(const [key,f] of keys){if(!o[f]&&sim(k,key)>.55)o[f]=m[2];}});return o;}
+function kv(txt,keys){const o={};txt.split('\n').forEach(l=>{const m=l.match(/^(.{2,16}?)\s*[:;>»]+\s*(.*)$/)||l.match(/^([A-Za-z\/ ]{2,16}?)\s+[1|lI!©]\s+(.*)$/);if(!m)return;const k=m[1].toUpperCase().replace(/[^A-Z\/ ]/g,'').trim();for(const [key,f] of keys){if(!o[f]&&sim(k,key)>.55)o[f]=m[2];}});return o;}
 function sim(a,b){if(!a)return 0;let m=0;const n=Math.max(a.length,b.length);for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])m++;return a.includes(b)||b.includes(a)?1:m/n;}
 function bacaPln(t){const o=kv(t,[['TARIF/DAYA','daya'],['RP BAYAR','bayar'],['ADMIN BANK','admin'],['PPJ','ppj'],['RP STROOM','stroom'],['JML KWH','kwh']]);const m=(o.daya||'').match(/([RB])\s*[1Il|]\s*\/\s*([0-9OolI@]{3,4})/);let daya=null;if(m){const n=num(m[2]);const a=[900,1300,2200].reduce((p,c)=>Math.abs(c-n)<Math.abs(p-n)?c:p);daya=m[1]+'1/'+a+' VA';}
  return {jenis:'PLN',daya,bayar:num(o.bayar),admin:num(o.admin),ppj:num(o.ppj),stroom:num(o.stroom),kwh:dec(o.kwh)};}
