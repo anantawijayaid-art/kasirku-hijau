@@ -1,0 +1,20 @@
+berkas,jenis,sumber,diterima,salah_lolos,varian,catatan
+token_01,token,dokumen publik,True,False,1,stempel waktu identik dengan token_02 dan token_04; diduga keluaran templat
+token_02,token,dokumen publik,False,False,3,baris RP BAYAR terpotong; diduga templat
+token_03,token,dokumen publik,False,False,3,golongan sosial S2
+token_04,token,dokumen publik,False,False,3,kWh tidak mungkin untuk Rp1 juta; diduga templat
+token_05,token,dokumen publik,True,False,1,struk bank; label pajak PBJT-TL
+token_06,token,dokumen publik,True,False,1,struk aplikasi PLN Mobile 2022
+token_07,token,dokumen publik,True,False,1,struk aplikasi PLN Mobile 2025; label PBJT-TL
+token_08,token,dokumen publik,True,False,3,invoice marketplace; kWh dicetak 13.500000
+token_09,token,dokumen publik,False,False,3,nota marketplace; kWh dibulatkan ke bilangan bulat
+token_10,token,dokumen publik,False,False,3,format toko tanpa stroom dan PPJ
+token_11,token,dokumen publik,True,False,1,struk loket
+spbu_01,spbu,foto berita,True,False,1,foto ponsel di dalam mobil
+spbu_02,spbu,foto konsumen,False,False,3,foto ponsel; total dibulatkan
+spbu_03,spbu,foto berita,False,False,3,struk viral; Sub Total sebelum subsidi; No. Trans 1234567
+spbu_04,spbu,dokumen publik,True,False,1,label huruf tumpang tindih
+spbu_05,spbu,dokumen publik,True,False,1,pembelian nominal
+spbu_06,spbu,dokumen publik,True,False,1,koma dipakai untuk ribuan dan desimal sekaligus; salah ketik Voleume
+spbu_07,spbu,dokumen publik,True,False,1,format 2025
+spbu_08,spbu,dokumen publik,False,False,3,bertanda UNREG; keluaran perangkat lunak pembuat struk

@@ -1,0 +1,20 @@
+berkas,jenis,format,gol,bayar,admin,ppj,ppn,materai,angsuran,stroom,token_bruto,kwh,produk,harga,vol,total,catatan
+token_01,token,B,R1M/900,200000,0,,0,0,0,,200000,134.5,,,,,stempel waktu identik dengan token_02 dan token_04; diduga keluaran templat
+token_02,token,B,R1M/900,,,,0,0,0,,50000,34.5,,,,,baris RP BAYAR terpotong; diduga templat
+token_03,token,B,S2/5500VA,510000,10000,,0,0,0,,500000,555.6,,,,,golongan sosial S2
+token_04,token,B,R1M/3200,1000000,0,,0,0,0,,1000000,134.5,,,,,kWh tidak mungkin untuk Rp1 juta; diduga templat
+token_05,token,A,R1/1300VA,203000,3000,7693,0,0,0,192307,,133.2,,,,,struk bank; label pajak PBJT-TL
+token_06,token,A,R1M/900 VA,50000,0,4546,0,0,0,45454,,33.7,,,,,struk aplikasi PLN Mobile 2022
+token_07,token,A,R1/1300 VA,101750,1750,9091,0,0,0,90909,,63.0,,,,,struk aplikasi PLN Mobile 2025; label PBJT-TL
+token_08,token,A,R1M/900.00 VA,22750,2750,1819,0,0,0,18181,,13.5,,,,,invoice marketplace; kWh dicetak 13.500000
+token_09,token,A,R1M/900.00 VA,21100,1100,1819,0,0,0,18181,,13,,,,,nota marketplace; kWh dibulatkan ke bilangan bulat
+token_10,token,C,S1 1300VA,,,,,,,,110000,134.28,,,,,format toko tanpa stroom dan PPJ
+token_11,token,B,R1M/900,102500,2500,,0,0,0,,100000,67.3,,,,,struk loket
+spbu_01,spbu,,,,,,,,,,,,PERTALITE,10000,21.510,215100,foto ponsel di dalam mobil
+spbu_02,spbu,,,,,,,,,,,,PERTAMAX TURBO,16200,2.59,42000,foto ponsel; total dibulatkan
+spbu_03,spbu,,,,,,,,,,,,PERTALITE,16088,10.00,160880,struk viral; Sub Total sebelum subsidi; No. Trans 1234567
+spbu_04,spbu,,,,,,,,,,,,PERTALITE,7650,3.92,30000,label huruf tumpang tindih
+spbu_05,spbu,,,,,,,,,,,,PERTAMAX,12100,3.31,40000,pembelian nominal
+spbu_06,spbu,,,,,,,,,,,,PERTAMAX,12950,11.583,150000,koma dipakai untuk ribuan dan desimal sekaligus; salah ketik Voleume
+spbu_07,spbu,,,,,,,,,,,,PERTAMAX,12200,24.590,300000,format 2025
+spbu_08,spbu,,,,,,,,,,,,PERTAMAX,8200,25.61,210000,bertanda UNREG; keluaran perangkat lunak pembuat struk
