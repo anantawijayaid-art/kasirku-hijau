@@ -1,0 +1,10 @@
+Skenario                        Token     SPBU     Total  Salah lolos
+Bersih                          60/60    59/60   119/120            0
+Buram (Gaussian 1,6)            56/60    57/60   113/120            0
+JPEG kualitas 30                60/60    60/60   120/120            0
+Kertas termal pudar             60/60    58/60   118/120            0
+Miring 4 sampai 5 derajat       36/60    29/60    65/120            0
+Resolusi separuh                15/60    15/60    30/120            0
+Gabungan lima gangguan           0/60     3/60     3/120            0
+TOTAL 568/840 = 67.6%  salah lolos 0
+dipulihkan varian 2-3: 69 | ke jalur cadangan: 272 | 154 detik
