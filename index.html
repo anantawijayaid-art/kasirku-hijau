@@ -128,7 +128,7 @@ footer{margin-top:22px;display:flex;gap:6px}footer i{flex:1;height:8px;border-ra
  <tr><td>Konveksi Mbak Sari, Sukoharjo</td><td>4</td><td><span class="pill ok">Aktif</span></td><td>Jelaskan hak cabut izin</td></tr></tbody></table></div></div></section>
 
 <section id="r-tentang" class="hide"><div class="card"><h3>Pemisahan dihitung nyata dan disimulasikan</h3><div class="in"><table><thead><tr><th>Dihitung nyata di peramban</th><th>Disimulasikan</th></tr></thead><tbody>
- <tr><td>OCR struk dengan Tesseract.js, uji konsistensi kWh = stroom/tarif dan bayar = stroom + PPJ + admin, uji volume x harga = total</td><td>Struk contoh, nama usaha, nomor pelanggan</td></tr>
+ <tr><td>OCR struk dengan Tesseract.js, uji konsistensi kWh = stroom/tarif dibulatkan ke atas ke 0,1 dan bayar = stroom + PPJ/PBJT-TL + admin (pajak boleh tidak dicetak), uji volume x harga = total hingga setengah satuan angka terakhir volume</td><td>Struk contoh, nama usaha, nomor pelanggan</td></tr>
  <tr><td>Emisi dengan faktor Kalkulator Hijau v2, intensitas per Rp1 juta, Prioritas 2 = plafon x 1,46423</td><td>Omzet QRIS enam bulan, lembaga penerima</td></tr>
  <tr><td>Hash SHA-256 dan tanda tangan ECDSA P-256 di WebCrypto, verifikasi dan uji ubah angka</td><td>Kunci tanda tangan adalah kunci uji, bukan sertifikat PSrE</td></tr></tbody></table>
  <div class="src">Sumber faktor: Pokja Kalkulator Hijau (2026). Tarif: tarif nonsubsidi triwulan IV 2026. Rujukan hukum: Permenko 1/2026, UU 27/2022, UU 1/2024. Purwarupa ini untuk lomba esai Golden Quill 2027, data contoh bersifat SIMULASI.</div></div></div></section>
@@ -146,7 +146,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 function drawStruk(lines){const c=$('cv'),g=c.getContext('2d');c.height=40+30*lines.length;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';g.font='20px monospace';lines.forEach((l,i)=>g.fillText(l,20,34+30*i));
  if($('rusak').checked){g.filter='blur(1.2px)';g.drawImage(c,0,0);g.filter='none';g.fillStyle='rgba(255,255,255,.45)';g.fillRect(0,0,c.width,c.height);}}
 const rp=x=>'Rp '+Math.round(x).toLocaleString('id-ID');
-function demoPln(){const daya='R1/1300 VA',st=194355,ppj=Math.round(st*.05),adm=3000,k=(st/TARIF[daya]).toFixed(1).replace('.',',');
+function demoPln(){const daya='R1/1300 VA',st=194355,ppj=Math.round(st*.05),adm=3000,k=kwhPln(st,TARIF[daya]).toFixed(1).replace('.',',');
  drawStruk(['  STRUK PEMBELIAN LISTRIK PRABAYAR','','NO METER   : 14234567890','IDPEL      : 512345678901','NAMA       : USAHA SIMULASI 001','TARIF/DAYA : '+daya,'RP BAYAR   : '+rp(st+ppj+adm),'ADMIN BANK : '+rp(adm),'PPJ        : '+rp(ppj),'RP STROOM  : '+rp(st),'JML KWH    : '+k,'STROOM/TOKEN:','  1234 5678 9012 3456 7890']);runOCR();}
 function demoSpbu(){const h=12950,v=23.41,t=Math.round(v*h/100)*100;drawStruk(['            PERTAMINA','       SPBU 44.512.07','','No. Trans   : 123456','Nama Produk : PERTAMAX','Harga/Liter : '+rp(h),'Volume      : '+v.toFixed(2).replace('.',',')+' L','Total Harga : '+rp(t)]);runOCR();}
 $('demoPln').onclick=demoPln;$('demoSpbu').onclick=demoSpbu;
@@ -154,14 +154,21 @@ $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image
 // ---- parser dan pagar
 const num=s=>parseInt((s||'').replace(/[OoDQ@]/g,'0').replace(/[lI|]/g,'1').replace(/[^0-9]/g,''))||null;
 function dec(s){s=(s||'').replace(/[OoDQ@]/g,'0').replace(/[lI|]/g,'1');const m=s.match(/(\d+)[,.](\d+)/);return m?parseFloat(m[1]+'.'+m[2]):null;}
+function desimal(s){const m=(s||'').match(/\d+[,.](\d+)/);return m?m[1].length:0;}
+// PLN mencetak kWh = stroom/tarif yang DIBULATKAN KE ATAS ke 0,1 kWh (contoh nyata: 33,62 dicetak 33,7)
+const kwhPln=(st,t)=>Math.ceil(st/t*10-1e-9)/10;
+function cocokKwh(st,t,k){const x=st/t;return Math.abs(k-kwhPln(st,t))<5e-4||Math.abs(k-x)<0.005;}
 function kv(txt,keys){const o={};txt.split('\n').forEach(l=>{const m=l.match(/^(.{2,16}?)\s*[:;>»]+\s*(.*)$/)||l.match(/^([A-Za-z\/ ]{2,16}?)\s+[1|lI!©]\s+(.*)$/);if(!m)return;const k=m[1].toUpperCase().replace(/[^A-Z\/ ]/g,'').trim();for(const [key,f] of keys){if(!o[f]&&sim(k,key)>.55)o[f]=m[2];}});return o;}
 function sim(a,b){if(!a)return 0;let m=0;const n=Math.max(a.length,b.length);for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])m++;return a.includes(b)||b.includes(a)?1:m/n;}
-function bacaPln(t){const o=kv(t,[['TARIF/DAYA','daya'],['RP BAYAR','bayar'],['ADMIN BANK','admin'],['PPJ','ppj'],['RP STROOM','stroom'],['JML KWH','kwh']]);const m=(o.daya||'').match(/([RB])\s*[1Il|]\s*\/\s*([0-9OolI@]{3,4})/);let daya=null;if(m){const n=num(m[2]);const a=[900,1300,2200].reduce((p,c)=>Math.abs(c-n)<Math.abs(p-n)?c:p);daya=m[1]+'1/'+a+' VA';}
+function bacaPln(t){const o=kv(t,[['TARIF/DAYA','daya'],['RP BAYAR','bayar'],['ADMIN BANK','admin'],['PPJ','ppj'],['PBJT-TL','ppj'],['PBJT','ppj'],['RP STROOM','stroom'],['JML KWH','kwh']]);const m=(o.daya||'').match(/([RB])\s*[1Il|]\s*\/\s*([0-9OolI@]{3,4})/);let daya=null;if(m){const n=num(m[2]);const a=[900,1300,2200].reduce((p,c)=>Math.abs(c-n)<Math.abs(p-n)?c:p);daya=m[1]+'1/'+a+' VA';}
  return {jenis:'PLN',daya,bayar:num(o.bayar),admin:num(o.admin),ppj:num(o.ppj),stroom:num(o.stroom),kwh:dec(o.kwh)};}
-function bacaSpbu(t){const o=kv(t,[['NAMA PRODUK','produk'],['HARGA/LITER','harga'],['VOLUME','volume'],['TOTAL HARGA','total']]);const p=(o.produk||'').toUpperCase();return {jenis:'SPBU',produk:p.includes('SOLAR')?'BIO SOLAR':(p.includes('MAX')?'PERTAMAX':null),harga:num(o.harga),volume:dec(o.volume),total:num(o.total)};}
-function ujiPln(d){if([d.daya,d.stroom,d.kwh,d.bayar,d.ppj,d.admin].some(x=>x===null||x===undefined))return [false,'Medan belum lengkap terbaca'];const t=TARIF[d.daya];if(!t)return[false,'Golongan tarif tidak dikenal'];
- const a=Math.abs(d.stroom/t-d.kwh)<=0.051,b=d.bayar===d.stroom+d.ppj+d.admin;return [a&&b,(a?'kWh = stroom/tarif cocok':'kWh tidak cocok dengan stroom/tarif')+' · '+(b?'bayar = stroom+PPJ+admin cocok':'jumlah bayar tidak cocok')];}
-function ujiSpbu(d){if([d.produk,d.harga,d.volume,d.total].some(x=>!x))return[false,'Medan belum lengkap terbaca'];const ok=Math.round(d.volume*d.harga/100)*100===d.total;return[ok,ok?'volume x harga = total cocok':'volume x harga tidak sama dengan total'];}
+function bacaSpbu(t){const o=kv(t,[['NAMA PRODUK','produk'],['HARGA/LITER','harga'],['VOLUME','volume'],['TOTAL HARGA','total']]);const p=(o.produk||'').toUpperCase();return {jenis:'SPBU',produk:p.includes('SOLAR')?'BIO SOLAR':(p.includes('MAX')?'PERTAMAX':null),harga:num(o.harga),volume:dec(o.volume),dp:desimal(o.volume),total:num(o.total)};}
+function ujiPln(d){if([d.daya,d.stroom,d.kwh,d.bayar].some(x=>x===null||x===undefined))return [false,'Medan belum lengkap terbaca'];const t=TARIF[d.daya];if(!t)return[false,'Golongan tarif tidak dikenal'];
+ const adm=d.admin||0,a=d.stroom>0&&cocokKwh(d.stroom,t,d.kwh);let b,pj;
+ if(d.ppj!==null&&d.ppj!==undefined){b=d.bayar===d.stroom+d.ppj+adm;pj='PPJ/PBJT-TL';}
+ else{const sisa=d.bayar-d.stroom-adm;b=sisa>=0&&sisa<=Math.ceil(d.stroom*0.10)+1;pj='pajak tidak dicetak, selisih '+rp(Math.max(sisa,0))+' wajar';}
+ return [a&&b,(a?'kWh = stroom/tarif (dibulatkan ke atas 0,1) cocok':'kWh tidak cocok dengan stroom/tarif')+' · '+(b?'bayar = stroom+'+pj+'+admin cocok':'jumlah bayar tidak cocok')];}
+function ujiSpbu(d){if([d.produk,d.harga,d.volume,d.total].some(x=>!x))return[false,'Medan belum lengkap terbaca'];const tol=d.harga*0.5*Math.pow(10,-(d.dp||2))+0.5,ok=Math.abs(d.volume*d.harga-d.total)<=tol;return[ok,ok?'volume x harga = total cocok (hingga setengah satuan angka terakhir volume)':'volume x harga tidak sama dengan total'];}
 async function runOCR(){$('ocrStatus').textContent='Membaca struk di peramban...';$('hasil').innerHTML='';$('cadangan').classList.add('hide');
  const r=await Tesseract.recognize($('cv'),'eng',{tessedit_pageseg_mode:'6'});const t=r.data.text;$('raw').textContent=t;
  const isSpbu=/PERTAMINA|SPBU|Liter/i.test(t);const d=isSpbu?bacaSpbu(t):bacaPln(t);const [ok,msg]=isSpbu?ujiSpbu(d):ujiPln(d);
@@ -170,8 +177,8 @@ async function runOCR(){$('ocrStatus').textContent='Membaca struk di peramban...
  if(ok){simpan(d);}else if(!isSpbu){$('cadangan').classList.remove('hide');}}
 function simpan(d){const id=d.jenis+':'+(d.stroom||d.total)+':'+(d.kwh||d.volume);if(S.ledger.some(x=>x.id===id)){$('ocrStatus').innerHTML+=' · <span class="pill no">Struk ganda ditolak</span>';return;}
  if(d.jenis==='PLN')S.ledger.push({id,src:'Token PLN '+d.daya,q:d.kwh,u:'kWh',e:d.kwh*EF.kwh,st:'struk'});else S.ledger.push({id,src:'SPBU '+d.produk,q:d.volume,u:'liter',e:d.volume*(d.produk==='BIO SOLAR'?EF.solar:EF.bensin),st:'struk'});render();}
-$('cSimpan').onclick=()=>{const d={jenis:'PLN',daya:$('cDaya').value,stroom:+$('cStroom').value,kwh:+$('cKwh').value};const ok=Math.abs(d.stroom/TARIF[d.daya]-d.kwh)<=0.051;
- if(ok){simpan(d);$('ocrStatus').innerHTML='<span class="pill ok">DITERIMA lewat jalur cadangan</span>';$('cadangan').classList.add('hide');}else $('ocrStatus').innerHTML='<span class="pill no">Masih tidak konsisten</span> kWh harus sama dengan stroom/tarif';};
+$('cSimpan').onclick=()=>{const d={jenis:'PLN',daya:$('cDaya').value,stroom:+$('cStroom').value,kwh:+$('cKwh').value};const ok=d.stroom>0&&cocokKwh(d.stroom,TARIF[d.daya],d.kwh);
+ if(ok){simpan(d);$('ocrStatus').innerHTML='<span class="pill ok">DITERIMA lewat jalur cadangan</span>';$('cadangan').classList.add('hide');}else $('ocrStatus').innerHTML='<span class="pill no">Masih tidak konsisten</span> kWh harus sama dengan stroom/tarif yang dibulatkan ke atas ke 0,1';};
 $('addLpg').onclick=()=>{const n=+$('lpg').value;S.ledger.push({id:'LPG'+Date.now(),src:'Nota LPG 3 kg x '+n,q:n*3,u:'kg',e:n*3*EF.lpg,st:'nota'});render();};
 $('isiContoh').onclick=()=>{S.ledger=[{id:'c1',src:'Token PLN (SIMULASI)',q:250,u:'kWh',e:250*EF.kwh,st:'struk'},{id:'c2',src:'Nota LPG 3 kg x 20 (SIMULASI)',q:60,u:'kg',e:60*EF.lpg,st:'nota'},{id:'c3',src:'SPBU PERTAMAX (SIMULASI)',q:40,u:'liter',e:40*EF.bensin,st:'struk'}];render();};
 ['sL','sG','plafon'].forEach(i=>$(i).oninput=render);
